@@ -1,83 +1,83 @@
-# 📱 Android Login Retrofit
+# 📱 Android Login Retrofit (Arquitectura MVVM)
 
-Un proyecto Android moderno y educativo desarrollado en Java que implementa un sistema de autenticación de inicio de sesión (Login) consumiendo una API REST real mediante **Retrofit 2** y decorado con **Material Design 3** y **View Binding**.
-
----
-
-## 🎯 Objetivo del Proyecto
-
-Demostrar la arquitectura y flujo de una aplicación Android moderna para consumir APIs REST mediante:
-- **Autenticación mediante backend simulado (ReqRes API)**.
-- **Patrón Repository (`AuthRepository`)** para separar la lógica de red de la interfaz de usuario.
-- **Peticiones HTTP asíncronas** con Retrofit 2 y conversión JSON automática con **Gson**.
-- **Interfaz moderna** utilizando **Material Design 3**, `TextInputLayout`, `ConstraintLayout` y **View Binding**.
-- **Manejo de estado de UI** (indicador de carga `ProgressBar`, deshabilitación de botones para evitar peticiones duplicadas y feedback de errores con `Toast`).
-- **Navegación e intercambio de datos** (`Intent` con `putExtra`) entre `MainActivity` y `WelcomeActivity`.
+Un proyecto Android moderno y educativo desarrollado en Java que implementa un sistema de autenticación de inicio de sesión (Login) utilizando la arquitectura **MVVM (Model-View-ViewModel)** con **ViewModel** y **LiveData**, consumiendo la API REST de **ReqRes.in** mediante **Retrofit 2**.
 
 ---
 
-## 📋 Requisitos Prácticos
+## 🎯 Arquitectura MVVM (Model - View - ViewModel)
 
-- **Android Studio**: Jellyfish / Hedgehog o posterior.
-- **JDK**: Java 17 o superior.
-- **Android SDK**: API 21 (Android 5.0 Lollipop) o superior (Target SDK 34).
-- **Gradle**: 8.2+.
+El proyecto sigue las recomendaciones oficiales de arquitectura de Android (Jetpack):
 
----
+```text
+  [ VISTA (UI) ]             [ VIEWMODEL ]              [ REPOSITORY ]            [ RETROFIT / API ]
+  MainActivity   ──(login)──> AuthViewModel ──(login)──> AuthRepository ──(HTTP)─> https://reqres.in/
+  (Activity/XML) <─(observe)─ LiveData                  Callback                 JSON Response
+```
 
-## 🌐 Autenticación con ReqRes API (`https://reqres.in/`)
-
-Este proyecto utiliza el servicio en línea **[ReqRes.in](https://reqres.in/)**, una API REST falsa hospedada que permite probar peticiones HTTP reales sin necesidad de montar un servidor propio.
-
-### ¿Cómo funciona el flujo con ReqRes?
-1. **Endpoint utilizado**: `POST https://reqres.in/api/login`
-2. **Body enviado en JSON**:
-   ```json
-   {
-     "email": "eve.holt@reqres.in",
-     "password": "cityslicka"
-   }
-   ```
-3. **Respuesta exitosa (`HTTP 200 OK`)**:
-   ```json
-   {
-     "token": "QpwL5tke4Pnpja7X4"
-   }
-   ```
-4. **Respuesta fallida (`HTTP 400 Bad Request`)**:
-   - Si se omite la contraseña o el usuario no existe en la base de datos de ReqRes:
-   ```json
-   {
-     "error": "Missing password"
-   }
-   ```
+- **View (`MainActivity.java`)**: Se encarga únicamente de la interfaz de usuario. Observa los cambios de estado expuestos por el `AuthViewModel` a través de `LiveData` (`isLoading`, `tokenResult`, `errorMessage`).
+- **ViewModel (`AuthViewModel.java`)**: Mantiene el estado de la UI y sobrevive a rotaciones de pantalla. Contiene la lógica de negocio y la validación de campos.
+- **Repository (`AuthRepository.java`)**: Abstrae el origen de datos. Encapsula la llamada de red asíncrona mediante Retrofit 2.
+- **Model (`LoginRequest`, `LoginResponse`)**: Definición de los objetos de transferencia de datos (DTO).
 
 ---
 
-## 🔐 Credenciales de Prueba
+## 🌐 Consumo de API REST (`https://reqres.in/api/login`)
 
-Para realizar pruebas exitosas en la aplicación con **ReqRes**, debes utilizar cualquiera de los correos registrados en su servidor. **ReqRes no valida la clave**, pero exige que el campo de contraseña no esté vacío.
+Utilizamos la API pública de **[ReqRes.in](https://reqres.in/)** para simular la autenticación de usuarios.
 
-| Campo | Valor de Prueba Recomendado |
+### 📩 Petición (Request)
+- **URL**: `POST https://reqres.in/api/login`
+- **Headers**: `Content-Type: application/json`
+- **Cuerpo (Body JSON)**:
+  ```json
+  {
+    "email": "eve.holt@reqres.in",
+    "password": "cityslicka"
+  }
+  ```
+
+### 📤 Respuesta Exitosa (`HTTP 200 OK`)
+```json
+{
+  "token": "QpwL5tke4Pnpja7X4"
+}
+```
+
+### 📤 Respuesta Fallida (`HTTP 400 Bad Request`)
+- Si el usuario no existe en la base de datos de ReqRes o la contraseña está vacía:
+```json
+{
+  "error": "Missing password"
+}
+```
+
+---
+
+## 🔐 Credenciales de Prueba para Test
+
+Para probar el login con éxito, debes utilizar los correos registrados en **ReqRes.in**. 
+
+> ⚠️ **Importante**: ReqRes **no verifica si la contraseña es correcta**, pero **exige obligatoriamente** que la contraseña no esté vacía y que el email sea uno de sus usuarios registrados.
+
+| Campo | Valor Recomendado para Pruebas |
 | :--- | :--- |
-| **Email** | `eve.holt@reqres.in` *(o cualquier correo devuelto por `/api/users`)* |
+| **Email** | `eve.holt@reqres.in` |
 | **Password** | `pistol` *(o cualquier texto no vacío, ej: `123456`)* |
 
-### Otros correos válidos para probar:
+### Otros correos de prueba válidos:
 - `george.bluth@reqres.in`
 - `janet.weaver@reqres.in`
 - `emma.wong@reqres.in`
 
 ---
 
-## 🛠️ Tecnologías y Librerías Utilizadas
+## 🛠️ Tecnologías Utilizadas
 
-- **Retrofit 2 (`com.squareup.retrofit2:retrofit:2.9.0`)**: Cliente HTTP para Android e Java.
-- **Gson Converter (`com.squareup.retrofit2:converter-gson:2.9.0`)**: Deserializador y serializador JSON a objetos Java.
-- **View Binding**: Para interactuar con las vistas XML de forma segura en tiempo de compilación.
-- **Material Components (`com.google.android.material:material`)**: Vistas modernas como `TextInputLayout`, `TextInputEditText`, `MaterialButton`.
-- **ConstraintLayout**: Maquetación flexible y sin anidación.
-- **CardView**: Contenedor para tarjetas de login con elevación y bordes redondeados.
+- **ViewModel & LiveData**: Componentes de Android Jetpack para arquitectura reactiva y desacoplada.
+- **Retrofit 2**: Cliente HTTP para consumir servicios REST.
+- **Gson**: Conversor de JSON a objetos Java.
+- **View Binding**: Enlace seguro de vistas XML en tiempo de compilación.
+- **Material Design 3**: Componentes de interfaz modernos (`TextInputLayout`, `MaterialButton`, `ProgressBar`).
 
 ---
 
@@ -89,34 +89,27 @@ Android-Login-Retrofit/
 │   ├── src/
 │   │   └── main/
 │   │       ├── java/com/example/holamundologin/
-│   │       │   ├── MainActivity.java          # Controlador de la pantalla de Login y manejo de UI
-│   │       │   ├── WelcomeActivity.java       # Pantalla de bienvenida tras un login exitoso
+│   │       │   ├── MainActivity.java          # Vista (UI): Observa LiveData y navega
+│   │       │   ├── WelcomeActivity.java       # Pantalla de bienvenida
+│   │       │   ├── viewmodel/
+│   │       │   │   └── AuthViewModel.java     # ViewModel: Estado de la UI y lógica de login
 │   │       │   └── data/
-│   │       │       ├── ApiService.java        # Interfaz Retrofit definiendo los endpoints REST
-│   │       │       ├── AuthRepository.java    # Repositorio de autenticación y llamadas asíncronas
-│   │       │       ├── LoginRequest.java      # Modelo de datos para la petición (email, password)
-│   │       │       └── LoginResponse.java     # Modelo de datos para la respuesta (token, error)
+│   │       │       ├── ApiService.java        # Interfaz Retrofit
+│   │       │       ├── AuthRepository.java    # Repositorio de red
+│   │       │       ├── LoginRequest.java      # DTO de Petición
+│   │       │       └── LoginResponse.java     # DTO de Respuesta
 │   │       ├── res/
 │   │       │   ├── layout/
-│   │       │   │   ├── activity_main.xml      # Layout de Login (Material + ConstraintLayout)
-│   │       │   │   └── activity_welcome.xml   # Layout de Bienvenida
 │   │       │   └── values/
-│   │       │       ├── colors.xml             # Paleta de colores
-│   │       │       ├── strings.xml            # Textos de la aplicación
-│   │       │       └── themes.xml             # Tema principal (MaterialComponents)
-│   │       └── AndroidManifest.xml            # Permisos de internet y registro de Activities
-│   └── build.gradle                           # Dependencias y configuración del módulo :app
-├── settings.gradle                             # Configuración del nombre del proyecto Gradle
-└── README.md                                   # Documentación del proyecto
+│   │       └── AndroidManifest.xml
+│   └── build.gradle
+└── README.md
 ```
 
 ---
 
-## 🚀 Instalación y Ejecución
+## 🚀 Cómo Ejecutar el Proyecto
 
-1. **Clonar o abrir en Android Studio:**
-   Selecciona **Open** y navega hasta la carpeta raíz `Android-Login-Retrofit`.
-2. **Sincronizar Gradle:**
-   Asegúrate de ejecutar **Sync Project with Gradle Files**.
-3. **Ejecutar:**
-   Conecta tu dispositivo físico o abre un emulador y presiona **Run** (`Shift + F10`).
+1. Abrir **Android Studio** y seleccionar **Open** -> `Android-Login-Retrofit`.
+2. Sincronizar Gradle (**Sync Project with Gradle Files**).
+3. Ejecutar en un emulador o dispositivo físico (`Shift + F10`).
