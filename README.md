@@ -36,26 +36,10 @@ Utilizamos la API pública de **[ReqRes.in](https://reqres.in/)** para simular l
   }
   ```
 
-### 📤 Respuesta Exitosa (`HTTP 200 OK`)
-```json
-{
-  "token": "QpwL5tke4Pnpja7X4"
-}
-```
-
-### 📤 Respuesta Fallida (`HTTP 400 Bad Request`)
-- Si el usuario no existe en la base de datos de ReqRes o la contraseña está vacía:
-```json
-{
-  "error": "Missing password"
-}
-```
-
----
 
 ## 🔐 Credenciales de Prueba para Test
 
-Para probar el login con éxito, debes utilizar los correos registrados en **ReqRes.in**. 
+Los usuarios válidos para autenticación se consultan en el endpoint público **[`https://reqres.in/api/users`](https://reqres.in/api/users)**.
 
 > ⚠️ **Importante**: ReqRes **no verifica si la contraseña es correcta**, pero **exige obligatoriamente** que la contraseña no esté vacía y que el email sea uno de sus usuarios registrados.
 
@@ -63,11 +47,6 @@ Para probar el login con éxito, debes utilizar los correos registrados en **Req
 | :--- | :--- |
 | **Email** | `eve.holt@reqres.in` |
 | **Password** | `pistol` *(o cualquier texto no vacío, ej: `123456`)* |
-
-### Otros correos de prueba válidos:
-- `george.bluth@reqres.in`
-- `janet.weaver@reqres.in`
-- `emma.wong@reqres.in`
 
 ---
 
