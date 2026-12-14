@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icono redondeado de la aplicación (launcher round)
+  Versión circular del icono principal para dispositivos con iconos redondos
+  Similar a variantes de iconos en aplicaciones Java
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Fondo circular completo con color primario -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M54,54m-54,0a54,54 0,1 1,108 0a54,54 0,1 1,-108 0" />
+    
+    <!-- Letra 'H' central en blanco -->
+    <path
+        android:fillColor="@color/on_primary"
+        android:pathData="M35,35 L35,73 L42,73 L42,54 L52,54 L52,73 L59,73 L59,35 L52,35 L52,45 L42,45 L42,35 Z" />
+    
+    <!-- Decoración simple -->
+    <path
+        android:fillColor="@color/on_primary"
+        android:pathData="M70,45 L73,45 L73,63 L70,63 Z" />
+</vector>

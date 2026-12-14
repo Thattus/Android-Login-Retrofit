@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icono launcher redondeado para densidad mdpi (48x48)
+  Drawable simple compatible con SDK 21+
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    
+    <!-- Fondo circular completo con color primario -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M24,24m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
+    
+    <!-- Letra 'H' central en blanco -->
+    <path
+        android:fillColor="@color/on_primary"
+        android:pathData="M16,16 L16,32 L19,32 L19,24 L23,24 L23,32 L26,32 L26,16 L23,16 L23,20 L19,20 L19,16 Z" />
+</vector>

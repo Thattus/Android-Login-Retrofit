@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Reglas de backup para la aplicación
+  Define qué datos se incluyen en el backup automático de Android
+  Similar a configurar qué guardar en sistemas de persistencia Java
+-->
+<full-backup-content>
+    <!-- Incluir archivos de preferencias compartidas -->
+    <include domain="sharedpref" path="." />
+    
+    <!-- Incluir base de datos (si existiera) -->
+    <include domain="database" path="." />
+    
+    <!-- Incluir archivos específicos de la aplicación -->
+    <include domain="file" path="." />
+</full-backup-content>

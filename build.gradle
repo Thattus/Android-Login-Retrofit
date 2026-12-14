@@ -1,0 +1,14 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+plugins {
+    // Plugin de Android Application - esencial para compilar aplicaciones Android
+    // La versión se define aquí para que todos los módulos la compartan
+    // Gradle 8.7 es compatible con Java 17
+    id 'com.android.application' version '8.2.2' apply false
+    id 'com.android.library' version '8.2.2' apply false
+}
+
+
+// Configuración de limpieza para eliminar archivos generados
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

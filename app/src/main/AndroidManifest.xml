@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AndroidManifest.xml - Archivo de configuración principal de la aplicación
+  Similar al web.xml en aplicaciones Java EE o al archivo de configuración en Spring
+  
+  Funciones importantes:
+  - Declara todas las Activities de la aplicación
+  - Define permisos necesarios
+  - Configura el tema y el icono de la app
+  - Establece la Activity principal (launcher)
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permiso para acceder a Internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HolaMundoLogin"
+        tools:targetApi="31">
+
+        <!--
+          MainActivity - Activity principal de login
+          Es la primera pantalla que ve el usuario al abrir la aplicación
+          
+          Atributos importantes:
+          - android:exported="true": Permite que otras apps inicien esta Activity
+          - <intent-filter>: Define que esta Activity es el punto de entrada principal
+          - android:name=".MainActivity": Ruta relativa al paquete de la Activity
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.HolaMundoLogin"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
+            
+            <!--
+              Intent-filter que hace esta Activity el launcher (punto de entrada)
+              Similar al main() en una aplicación Java
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            
+        </activity>
+
+        <!--
+          WelcomeActivity - Pantalla de bienvenida post-login
+          Esta Activity solo es accesible desde MainActivity (no directamente)
+          
+          Atributos importantes:
+          - android:exported="false": Solo puede ser iniciada por la misma aplicación
+          - android:parentActivityName: Define la Activity "padre" para navegación hacia atrás
+        -->
+        <activity
+            android:name=".WelcomeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.HolaMundoLogin"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustNothing"
+            android:parentActivityName=".MainActivity">
+            
+            <!--
+              Meta-data para soporte de navegación hacia arriba
+              Similar a definir relaciones de navegación en aplicaciones Java desktop
+            -->
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+                
+        </activity>
+
+        <!--
+          Configuración adicional para el tema de la aplicación
+          Esto asegura que todas las Activities usen el mismo tema Material Design
+        -->
+        <meta-data
+            android:name="android.app.theme"
+            android:resource="@style/Theme.HolaMundoLogin" />
+
+    </application>
+
+    <!--
+      Configuración para soporte de dispositivos con diferentes densidades de pantalla
+      Similar a responsive design en desarrollo web
+      NOTA: Este elemento debe estar fuera de <application>
+    -->
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+
+    <!--
+      Configuración para evitar que la app se instale en dispositivos incompatibles
+      Similar a especificar requisitos del sistema en aplicaciones Java
+      NOTA: Este elemento debe estar fuera de <application>
+    -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="true" />
+
+</manifest>

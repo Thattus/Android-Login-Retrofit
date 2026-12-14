@@ -1,0 +1,109 @@
+plugins {
+    // Plugin de Android Application - esencial para compilar aplicaciones Android
+    id 'com.android.application'
+}
+
+// Configuración del módulo de aplicación Android
+android {
+    // Espacio de nombres del paquete Java
+    namespace 'com.example.holamundologin'
+    
+    // Versión de las herramientas de compilación
+    // API 34 = Android 14 (usamos features modernos pero compatible con versiones anteriores)
+    compileSdk 34
+
+    // Configuración de variantes de compilación (debug/release)
+    defaultConfig {
+        // Identificador único de la aplicación
+        applicationId "com.example.holamundologin"
+        
+        // Versión mínima de Android requerida
+        // API 21 = Android 5.0 (cubre ~95% de dispositivos activos)
+        minSdk 21
+        
+        // Versión objetivo de Android SDK
+        // API 34 = Android 14 (usamos features modernos pero compatible con versiones anteriores)
+        targetSdk 34
+        
+        // Código de versión para Google Play Store
+        versionCode 1
+        
+        // Nombre de versión visible para usuarios
+        versionName "1.0"
+        
+        // Habilitar vector drawables para compatibilidad con versiones antiguas
+        vectorDrawables.useSupportLibrary = true
+        
+        // Configuración de prueba unitaria
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Configuración de tipos de compilación
+    buildTypes {
+        release {
+            // Minificar código para optimizar tamaño
+            minifyEnabled true
+            
+            // Optimizar recursos
+            shrinkResources true
+            
+            // Archivo de reglas ProGuard para obfuscación y optimización
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // No minificar en debug para facilitar depuración
+            minifyEnabled false
+            
+            // Habilitar debuggable para poder usar debugger
+            debuggable true
+            
+            // Habilitar test coverage si es necesario
+            testCoverageEnabled false
+        }
+    }
+
+    // Opciones de compilación Java/Kotlin
+    // Configurado para Java 17 que tienes instalado
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // NOTA: Configuración Kotlin removida porque usamos Java puro
+    // Si en el futuro se agrega Kotlin, descomenta esta sección:
+    // kotlinOptions {
+    //     jvmTarget = '17'
+    // }
+
+    // Configuración de ViewBinding para acceso seguro a componentes UI
+    buildFeatures {
+        viewBinding = true
+    }
+
+    // Configuración de data binding (opcional, para binding avanzado)
+    dataBinding {
+        enabled = false
+    }
+
+    // Configuración de empaquetado
+    packagingOptions {
+        // Excluir archivos duplicados para evitar conflictos
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/ASL2.0'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // Retrofit & Gson for REST API
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+}

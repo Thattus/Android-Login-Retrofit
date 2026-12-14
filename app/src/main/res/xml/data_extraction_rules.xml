@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Reglas de extracción de datos para la aplicación
+  Define qué datos pueden ser accedidos por el asistente de Android
+  Similar a configurar permisos de acceso a datos en aplicaciones Java
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Permitir backup en la nube para preferencias compartidas -->
+        <include domain="sharedpref" path="." />
+        
+        <!-- Permitir backup para archivos de configuración -->
+        <include domain="file" path="." />
+    </cloud-backup>
+    
+    <device-transfer>
+        <!-- Permitir transferencia de dispositivo para preferencias -->
+        <include domain="sharedpref" path="." />
+        
+        <!-- Permitir transferencia para archivos de la aplicación -->
+        <include domain="file" path="." />
+    </device-transfer>
+</data-extraction-rules>

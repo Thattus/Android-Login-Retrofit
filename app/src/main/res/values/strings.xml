@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hola Mundo Login</string>
+    <string name="btn_continue">Continuar</string>
+    <string name="btn_logout">Cerrar Sesión</string>
+    <string name="btn_login">Entrar</string>
+    <string name="welcome_title">¡Bienvenido!</string>
+    <string name="welcome_message">Has iniciado sesión como:</string>
+    <string name="login_subtitle">Ingresa tus credenciales para continuar</string>
+
+    <!-- Textos adicionales para mejorar la UX -->
+    <string name="loading">Cargando...</string>
+    <string name="success_login">Inicio de sesión exitoso</string>
+    <string name="success_logout">Sesión cerrada correctamente</string>
+    
+    <!-- Textos para accesibilidad (screen readers) -->
+    <string name="content_description_logo">Logo de la aplicación</string>
+    <string name="content_description_login_background">Fondo de pantalla de login</string>
+    <string name="content_description_user_icon">Icono de usuario</string>
+    <string name="content_description_password_icon">Icono de contraseña</string>
+    <string name="content_description_welcome_icon">Icono de bienvenida</string>
+    
+    <!-- Textos informativos para el desarrollador -->
+    <string name="developer_note">Este es un proyecto educativo para aprender Android</string>
+    <string name="version_info">Versión 1.0</string>
+    
+    <!-- Textos para validaciones específicas -->
+    <string name="error_username_too_short">El usuario debe tener al menos 3 caracteres</string>
+    <string name="error_password_too_short">La contraseña debe tener al menos 4 caracteres</string>
+    <string name="error_empty_fields">Los campos no pueden estar vacíos</string>
+    <string name="error_invalid_credentials">Usuario o contraseña incorrectos</string>
+    <string name="error_network">Error de conexión. Verifica tu internet</string>
+    
+    <!-- Textos para diálogos y confirmaciones -->
+    <string name="dialog_logout_title">Cerrar Sesión</string>
+    <string name="dialog_logout_message">¿Estás seguro de que quieres cerrar sesión?</string>
+    <string name="dialog_yes">Sí</string>
+    <string name="dialog_no">No</string>
+    <string name="dialog_ok">Aceptar</string>
+    <string name="dialog_cancel">Cancelar</string>
+    
+    <!-- Textos para características futuras -->
+    <string name="feature_coming_soon">Próximamente</string>
+    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="create_account">Crear cuenta nueva</string>
+    <string name="remember_me">Recordarme</string>
+    
+    <!-- Textos de ayuda y tooltips -->
+    <string name="help_username">Ingresa tu nombre de usuario</string>
+    <string name="help_password">Ingresa tu contraseña segura</string>
+    <string name="tooltip_login">Presiona para iniciar sesión</string>
+    <string name="tooltip_logout">Presiona para cerrar sesión</string>
+</resources>

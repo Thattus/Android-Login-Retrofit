@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Animación de entrada desde abajo (slide up)
+  Similar a animaciones CSS transform: translateY()
+  Usada para elementos que entran desde la parte inferior de la pantalla
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="300"
+    android:interpolator="@android:interpolator/accelerate_decelerate">
+    
+    <!-- Animación de traslación vertical (de abajo hacia arriba) -->
+    <translate
+        android:fromYDelta="100%p"
+        android:toYDelta="0%p"
+        android:duration="300" />
+</set>
