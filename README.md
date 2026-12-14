@@ -32,7 +32,7 @@ Utilizamos la API pública de **[ReqRes.in](https://reqres.in/)** para simular l
   ```json
   {
     "email": "eve.holt@reqres.in",
-    "password": "cityslicka"
+    "password": "AnyPassword"
   }
   ```
 

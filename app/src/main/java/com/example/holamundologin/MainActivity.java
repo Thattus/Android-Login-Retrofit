@@ -12,7 +12,6 @@ import com.example.holamundologin.viewmodel.AuthViewModel;
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
-    private AuthViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,44 +19,33 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+        AuthViewModel viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
-        setupObservers();
-
-        binding.btnLogin.setOnClickListener(v -> attemptLogin());
-    }
-
-    private void setupObservers() {
-        viewModel.getIsLoading().observe(this, this::setLoading);
+        viewModel.getIsLoading().observe(this, isLoading -> {
+            binding.progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
+            binding.btnLogin.setEnabled(!isLoading);
+        });
 
         viewModel.getTokenResult().observe(this, token -> {
             if (token != null) {
-                String email = binding.etUsername.getText().toString().trim();
-                Intent intent = new Intent(MainActivity.this, WelcomeActivity.class);
-                intent.putExtra("user_email", email);
-                intent.putExtra("auth_token", token);
+                Intent intent = new Intent(this, WelcomeActivity.class)
+                        .putExtra("user_email", binding.etUsername.getText().toString().trim())
+                        .putExtra("auth_token", token);
                 startActivity(intent);
                 finish();
             }
         });
 
-        viewModel.getErrorMessage().observe(this, errorMessage -> {
-            if (errorMessage != null) {
-                Toast.makeText(MainActivity.this, errorMessage, Toast.LENGTH_LONG).show();
+        viewModel.getErrorMessage().observe(this, error -> {
+            if (error != null) {
+                Toast.makeText(this, error, Toast.LENGTH_LONG).show();
             }
         });
-    }
 
-    private void attemptLogin() {
-        String email = binding.etUsername.getText().toString().trim();
-        String password = binding.etPassword.getText().toString().trim();
-
-        viewModel.login(email, password);
-    }
-
-    private void setLoading(boolean isLoading) {
-        binding.progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
-        binding.btnLogin.setEnabled(!isLoading);
+        binding.btnLogin.setOnClickListener(v -> viewModel.login(
+                binding.etUsername.getText().toString(),
+                binding.etPassword.getText().toString()
+        ));
     }
 
     @Override

@@ -8,27 +8,19 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class AuthRepository {
 
-    private static final String BASE_URL = "https://reqres.in/";
-    private final ApiService apiService;
+    private final ApiService apiService = new Retrofit.Builder()
+            .baseUrl("https://reqres.in/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(ApiService.class);
 
     public interface AuthCallback {
         void onSuccess(String token);
         void onError(String errorMessage);
     }
 
-    public AuthRepository() {
-        Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl(BASE_URL)
-                .addConverterFactory(GsonConverterFactory.create())
-                .build();
-
-        apiService = retrofit.create(ApiService.class);
-    }
-
     public void login(String email, String password, AuthCallback callback) {
-        LoginRequest request = new LoginRequest(email, password);
-
-        apiService.login(request).enqueue(new Callback<LoginResponse>() {
+        apiService.login(new LoginRequest(email, password)).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
