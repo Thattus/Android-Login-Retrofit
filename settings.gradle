@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HolaMundoLogin"
+rootProject.name = "Android-Login-Retrofit"
 include ':app'
